@@ -22,6 +22,10 @@ main{display:grid;gap:clamp(88px,11vw,144px);padding:clamp(48px,7vw,94px) 0 90px
   margin-top: 24px;
 }
 
+.progress-section {
+  margin-top: calc(clamp(32px, 5vh, 64px) - clamp(88px, 11vw, 144px));
+}
+
 .progress-section .release-card {
   width: fit-content;
   margin-inline: auto;
