@@ -1,5 +1,13 @@
 document.documentElement.classList.add('has-js');
 
+const downloadDialog = document.querySelector('#download-dialog');
+document.querySelector('#download-open').addEventListener('click', () => downloadDialog.showModal());
+downloadDialog.addEventListener('close', () => downloadDialog.querySelector('form').reset());
+downloadDialog.querySelector('form').addEventListener('submit', (event) => {
+  if (event.submitter?.formMethod === 'dialog') return;
+  setTimeout(() => downloadDialog.close(), 0);
+});
+
 const moduleCards = [...document.querySelectorAll('.module-card[data-progress]')];
 const overallProgress = document.querySelector('[data-overall-progress]');
 const overallValue = document.querySelector('[data-overall-value]');

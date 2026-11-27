@@ -29,10 +29,9 @@
       <p class="eyebrow">Intra+ 2.0 Beta</p>
       <h1 id="page-title">On reconstruit tout.<br><span>Proprement.</span></h1>
       <p class="hero-copy">Intra+ prépare une version plus rapide, plus fiable et plus agréable à utiliser, tout en conservant ce qui a fait la version 1.2.4.</p>
-      <a class="site-button" href="./presentation.html">Accéder au site <span aria-hidden="true">→</span></a>
-      <div class="release-card">
-        <div><span class="release-label">Fin des travaux estimée</span><strong>Fin novembre 2026</strong></div>
-        <p>Estimation révisable selon les essais et les imprévus du chantier.</p>
+      <div class="hero-actions">
+        <a class="site-button" href="./presentation.html">Accéder au site</a>
+        <button class="site-button" type="button" id="download-open">Télécharger la dernière version</button>
       </div>
     </section>
 
@@ -44,6 +43,10 @@
       <div class="progress-shell progress-shell-large" data-overall-progress role="progressbar" aria-label="Progression globale d'Intra+ 2.0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
         <div class="progress-track"><div class="progress-fill"><span class="progress-shine"></span><span class="particle particle-one"></span><span class="particle particle-two"></span><span class="particle particle-three"></span></div></div>
         <div class="progress-meta"><span>Version 1.2.4</span><span>Version 2.0 Beta</span></div>
+      </div>
+      <div class="release-card">
+        <div><span class="release-label">Fin des travaux estimée</span><strong>Fin novembre 2026</strong></div>
+        <p>Estimation révisable selon les essais et les imprévus du chantier.</p>
       </div>
     </section>
 
@@ -118,6 +121,20 @@
       </div>
     </section>
   </main>
+  <dialog class="download-dialog" id="download-dialog" aria-labelledby="download-title">
+    <h2 id="download-title">Télécharger Intra+ 1.2.5</h2>
+    <form method="post" action="https://intra-plus.boris-hanicotte.workers.dev/intra-plus.user.js" target="_blank" rel="noopener noreferrer">
+      <label>Identifiant 42 <input name="u" autocomplete="username" required></label>
+      <label>Code d’accès Intra+ <input name="pw" type="password" autocomplete="off" required></label>
+      <p class="download-note">Avant de continuer, vérifie que Tampermonkey est installé. Pense à désactiver l’ancienne version d’Intra+ avant l’installation. Si un onglet vide s’ouvre, tu peux le fermer une fois l’installation terminée.</p>
+      <p class="download-note">L’extension est réservée aux étudiants de 42 Marseille.</p>
+      <label class="download-ack"><input type="checkbox" required> Je confirme avoir lu les instructions.</label>
+      <div class="hero-actions">
+        <button class="site-button" type="submit">Télécharger</button>
+        <button class="site-button" type="submit" formmethod="dialog" formnovalidate autofocus>Annuler</button>
+      </div>
+    </form>
+  </dialog>
 
   <div class="donation-modal" id="donation-modal" aria-hidden="true" data-paypal-url="https://paypal.me/errrsaatz">
     <div class="donation-backdrop" data-close-modal></div>
