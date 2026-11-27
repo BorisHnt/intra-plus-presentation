@@ -84,6 +84,11 @@ main{display:grid;gap:clamp(88px,11vw,144px);padding:clamp(48px,7vw,94px) 0 90px
   font-size: .875rem;
 }
 
+.download-note a {
+  color: rgb(var(--violet));
+  text-decoration: underline;
+}
+
 .download-dialog .download-ack {
   display: flex;
   align-items: center;
