@@ -85,7 +85,7 @@ main{display:grid;gap:clamp(88px,11vw,144px);padding:clamp(48px,7vw,94px) 0 90px
 }
 
 .download-note a {
-  color: rgb(var(--violet));
+  color: #c9bdff;
   text-decoration: underline;
 }
 
