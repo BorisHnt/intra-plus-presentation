@@ -358,6 +358,7 @@ document.addEventListener('DOMContentLoaded', () => {
 	"https://42-plus.boris-hanicotte.workers.dev/42-plus.user.js";
 
 	const popupOverlay = document.getElementById("beta-popup-overlay");
+	if (!popupOverlay) return;
 	const usernameInput = document.getElementById("beta-username");
 	const passwordInput = document.getElementById("beta-code");
 	const confirmBtn = document.querySelector(".js-confirm-popup");
