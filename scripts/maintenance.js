@@ -2,6 +2,7 @@ document.documentElement.classList.add('has-js');
 
 const downloadDialog = document.querySelector('#download-dialog');
 document.querySelector('#download-open').addEventListener('click', () => downloadDialog.showModal());
+if (location.hash === '#telecharger') downloadDialog.showModal();
 downloadDialog.addEventListener('close', () => downloadDialog.querySelector('form').reset());
 downloadDialog.querySelector('form').addEventListener('submit', (event) => {
   if (event.submitter?.formMethod === 'dialog') return;
@@ -13,12 +14,12 @@ const overallProgress = document.querySelector('[data-overall-progress]');
 const overallValue = document.querySelector('[data-overall-value]');
 const moduleValues = moduleCards.map((card) => Number(card.dataset.progress) || 0);
 const calculatedOverall = moduleValues.length
-  ? Math.round(moduleValues.reduce((sum, value) => sum + value, 0) / moduleValues.length)
+  ? Number((moduleValues.reduce((sum, value) => sum + value, 0) / moduleValues.length).toFixed(4))
   : 0;
 
 if (overallProgress) overallProgress.dataset.progress = String(calculatedOverall);
 if (overallProgress) overallProgress.setAttribute('aria-valuenow', String(calculatedOverall));
-if (overallValue) overallValue.textContent = String(calculatedOverall);
+if (overallValue) overallValue.textContent = calculatedOverall.toLocaleString('fr-FR', { maximumFractionDigits: 4 });
 
 const progressElements = document.querySelectorAll('[data-progress]');
 
